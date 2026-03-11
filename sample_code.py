@@ -4,13 +4,12 @@ from google import genai
 from google.genai import types
 from dotenv import load_dotenv
 
-# 1. Setup & Security
-# Make sure you have a .env file with GEMINI_API_KEY=sk-...
+# Setup & Security
 load_dotenv()
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
-MODEL_ID = "gemini-2.5-flash"  # or your preferred Gemini model
+MODEL_ID = "gemini-2.5-flash" 
 
-# 2. Define Mock Functions (Logic remains the same)
+# Define Mock Functions
 def get_exchange_rate(currency_pair: str) -> str:
     """Get exchange rate for a currency pair.
     
@@ -33,14 +32,13 @@ def get_stock_price(symbol: str) -> str:
     result = {"symbol": symbol, "price": prices.get(symbol, "Unknown")}
     return json.dumps(result)
 
-# 3. Create Tool List (Pass functions directly)
+# Create Tool List (Pass functions directly)
 tools = [get_exchange_rate, get_stock_price]
 
 def run_agent():
     print("Agent Started. Type 'exit' to quit.")
     
     # Initialize chat session with tools
-    # 'config' here is where you define tools and system instructions
     chat = client.chats.create(
         model=MODEL_ID,
         config=types.GenerateContentConfig(
@@ -54,13 +52,10 @@ def run_agent():
         if user_input.lower() in ["exit", "quit"]:
             break
 
-        # Send message
-        # The SDK handles the tool execution loop AUTOMATICALLY 
-        # if you provide the functions in the tools list!
         response = chat.send_message(user_input)
 
-        # Print the final result
         print(f"Agent: {response.text}")
 
 if __name__ == "__main__":
+
     run_agent()
